@@ -1,0 +1,12 @@
+services:
+  localstack:
+    image: localstack/localstack:3
+    ports:
+      - "4566:4566"
+    environment:
+      - SERVICES=lambda,sqs,dynamodb,apigateway,logs,iam
+    volumes:
+      - "/var/run/docker.sock:/var/run/docker.sock"
+      - "localstack-data:/var/lib/localstack"
+volumes:
+  localstack-data:
